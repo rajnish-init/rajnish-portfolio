@@ -1,0 +1,50 @@
+
+
+Rajnish Anand
++91-7979039570 | rajnishanand333@gmail.com | Dhanbad, India | LinkedIn | GitHub
+Professional Summary
+DevOps Engineer with experience since April 2021 building and operating cloud infrastructure, CI/CD pipelines, and GitOps-based
+deployments across GCP, Azure, and AWS. Skilled in Terraform automation, ArgoCD-driven releases, and observability tooling, with a
+focus on keeping production systems reliable and easy to monitor.
+Technical Skills
+Cloud & Infrastructure:GCP, Azure (Resource Graph, Cost Management), AWS, Linux (Ubuntu)
+Kubernetes:AKS (multi-cluster, multi-subscription), kubectl, Helm, Envoy Gateway / Gateway API
+CI/CD & GitOps:ArgoCD, Crossplane, Kustomize, Argo Workflows, Git, GitHub
+Infrastructure as Code:Terraform, Crossplane Compositions/Claims, Sealed Secrets
+Observability:Grafana, Loki, Mimir, Grafana Alloy, Datadog, OpenTelemetry, TraceQL, Fluent-Bit, distributed tracing
+Databases:PostgreSQL, MongoDB Atlas, access/user provisioning, IP whitelisting
+Scripting & Automation:Bash automation, DevOps scripting, runbook authoring
+Experience
+DentsuApr 2025 – Present
+DevOps Engineer
+•Manage a multi-cluster AKS platform across multiple Azure subscriptions and environments, owning reliability, automation,
+observability, and cost governance.
+• Built Bash-based automation for cross-subscription resource scanning (Azure Resource Graph, Kubernetes resources, Helm
+releases) and cluster health checks with Teams webhook alerting.
+• Adopted a GitOps workflow using Crossplane and Kustomize managed through ArgoCD, and built Argo Workflows automation to
+replace manual processes like PostgreSQL backup/restore and user provisioning.
+• Led migration planning from Kubernetes Ingress to Envoy Gateway / Gateway API, and provisioned and secured access to MongoDB
+Atlas and PostgreSQL across 6+ environments.
+• Diagnosed a Grafana Alloy metrics duplicate-scraping incident and led a storage-cost root-cause analysis (Fluent-Bit tuning) that
+identified storage as ~99.7% of resource group spend, driving cost-optimization recommendations.
+WPPApr 2024 – Mar 2025
+DevOps Engineer
+•Monitored production service health and responded to incidents using Datadog dashboards, monitors, and alerting.
+• Used GitHub and GitHub Actions to build and maintain CI pipelines supporting reliable, repeatable deployments.
+• Investigated performance issues and reduced incident response time through Datadog-based troubleshooting and root-cause
+analysis.
+Vizualytic Data SolutionsApr 2021 – Mar 2024
+DevOps Engineer
+•Assisted in day-to-day operations of cloud infrastructure across GCP, Azure, and AWS.
+• Supported CI/CD pipeline setup and maintenance using Git, GitHub, and ArgoCD.
+• Wrote automation and DevOps scripts to reduce manual, repetitive operational work.
+Projects
+GitOps-Driven Kubernetes Orchestration|Argo CD, Helm, Kubernetes, Docker, Kafka
+•Architected automated, drift-free GitOps deployment lifecycles for Kubernetes clusters using Argo CD and Helm.
+• Orchestrated multi-container applications using scalable manifests, integrating Kafka and distroless Docker builds.
+Multi-Cloud Infrastructure & CI/CD|Terraform, AWS, Azure, GitHub Actions, Python
+•Provisioned scalable AWS/Azure environments via Terraform Cloud and automated AWS S3 creation with Python/Boto3.
+• Engineered automated CI/CD pipelines using GitHub Actions to continuously build, test, and deploy web applications.
+Education
+Magadh University, Gaya, BiharDec 2020
+BA Honors in HistoryScore:  60.6%
