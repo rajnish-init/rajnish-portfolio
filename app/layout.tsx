@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'Rajnish Anand — DevOps Engineer',
+  description: 'DevOps Engineer working across cloud infrastructure, Kubernetes, GitOps delivery, automation, and observability.',
   generator: 'v0.app',
   icons: {
     icon: [
