@@ -1,7 +1,7 @@
 
 
 Rajnish Anand
-+91-7979039570 | rajnishanand333@gmail.com | Dhanbad, India | LinkedIn | GitHub
+rajnishanand333@gmail.com | Dhanbad, India | LinkedIn | GitHub
 Professional Summary
 DevOps Engineer with experience since April 2021 building and operating cloud infrastructure, CI/CD pipelines, and GitOps-based
 deployments across GCP, Azure, and AWS. Skilled in Terraform automation, ArgoCD-driven releases, and observability tooling, with a
@@ -15,8 +15,9 @@ Observability:Grafana, Loki, Mimir, Grafana Alloy, Datadog, OpenTelemetry, Trace
 Databases:PostgreSQL, MongoDB Atlas, access/user provisioning, IP whitelisting
 Scripting & Automation:Bash automation, DevOps scripting, runbook authoring
 Experience
-DentsuApr 2025 – Present
+Vizualytic Data SolutionsApr 2021 – Present
 DevOps Engineer
+Client engagement: Global advertising group, multi-cluster Azure/AKS platformApr 2025 – Present
 •Manage a multi-cluster AKS platform across multiple Azure subscriptions and environments, owning reliability, automation,
 observability, and cost governance.
 • Built Bash-based automation for cross-subscription resource scanning (Azure Resource Graph, Kubernetes resources, Helm
@@ -27,14 +28,12 @@ replace manual processes like PostgreSQL backup/restore and user provisioning.
 Atlas and PostgreSQL across 6+ environments.
 • Diagnosed a Grafana Alloy metrics duplicate-scraping incident and led a storage-cost root-cause analysis (Fluent-Bit tuning) that
 identified storage as ~99.7% of resource group spend, driving cost-optimization recommendations.
-WPPApr 2024 – Mar 2025
-DevOps Engineer
+Client engagement: Global marketing communications group, production monitoring and CIApr 2024 – Mar 2025
 •Monitored production service health and responded to incidents using Datadog dashboards, monitors, and alerting.
 • Used GitHub and GitHub Actions to build and maintain CI pipelines supporting reliable, repeatable deployments.
 • Investigated performance issues and reduced incident response time through Datadog-based troubleshooting and root-cause
 analysis.
-Vizualytic Data SolutionsApr 2021 – Mar 2024
-DevOps Engineer
+Core role: cloud operations and CI/CDApr 2021 – Mar 2024
 •Assisted in day-to-day operations of cloud infrastructure across GCP, Azure, and AWS.
 • Supported CI/CD pipeline setup and maintenance using Git, GitHub, and ArgoCD.
 • Wrote automation and DevOps scripts to reduce manual, repetitive operational work.
@@ -47,4 +46,4 @@ Multi-Cloud Infrastructure & CI/CD|Terraform, AWS, Azure, GitHub Actions, Python
 • Engineered automated CI/CD pipelines using GitHub Actions to continuously build, test, and deploy web applications.
 Education
 Magadh University, Gaya, BiharDec 2020
-BA Honors in HistoryScore:  60.6%
+BA Honors in HistoryScore: 60.6%
