@@ -5,7 +5,6 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Rajnish Anand — DevOps Engineer',
   description: 'DevOps Engineer working across cloud infrastructure, Kubernetes, GitOps delivery, automation, and observability.',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
@@ -26,11 +25,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#0b1220',
 }
 
 export default function RootLayout({
