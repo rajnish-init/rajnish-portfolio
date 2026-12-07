@@ -6,15 +6,8 @@ import type { AnyBulkWriteOperation } from 'mongodb'
 import { projects } from '@/data/site'
 import { getMongoClient } from '@/lib/mongodb'
 import { ensureProjectIndexes, getProjectsCollection } from '@/lib/projects'
+import { slugify } from '@/lib/slug'
 import type { Project } from '@/types/project'
-
-function slugify(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
 
 async function main(): Promise<void> {
   await ensureProjectIndexes()
