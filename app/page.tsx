@@ -1,24 +1,213 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, Cloud, Menu, X } from 'lucide-react'
+import { Activity, Boxes, Cloud, Container, Database, Download, GitBranch, Layers, MapPin, Terminal } from 'lucide-react'
+import { PlatformMap } from '@/components/platform-map'
+import { TechnologyMark } from '@/components/technology-mark'
 import { automations } from '@/data/automations'
-import { expertise, experience, projects, siteConfig } from '@/data/site'
+import { caseStudies, expertise, experience, projects, siteConfig } from '@/data/site'
 
-const nav = ['home', 'expertise', 'case-studies', 'automations', 'experience', 'projects', 'contact']
-const mono = 'font-mono text-[10px] uppercase tracking-[0.16em]'
+const navigation = [
+  ['case-studies', 'Work'],
+  ['expertise', 'Expertise'],
+  ['experience', 'Experience'],
+  ['contact', 'Contact'],
+]
 
-function FlowDiagram({ automation }: { automation: (typeof automations)[number] }) {
-  return <div className="mt-8 max-w-full overflow-x-auto whitespace-pre-wrap break-words border border-white/[0.1] bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:28px_28px] p-5"><p className={`${mono} text-white/40`}>Conceptual diagram</p><div className="flex min-w-[780px] items-center gap-2 py-10">{automation.flow.map((step, index) => <div key={step} className="flex items-center gap-2"><span className="border border-[#64e6a1]/45 px-3 py-3 text-xs text-white/75">{step}</span>{index < automation.flow.length - 1 && <ArrowRight className="size-4 shrink-0 text-[#64e6a1]" />}</div>)}</div><div className="flex min-w-[620px] items-center gap-2 border-t border-dashed border-[#64e6a1]/30 pt-5">{automation.cleanup.map((step, index) => <div key={step} className="flex items-center gap-2"><span className="border border-white/15 px-3 py-2 text-xs text-white/55">{step}</span>{index < automation.cleanup.length - 1 && <ArrowRight className="size-4 shrink-0 text-white/35" />}</div>)}</div><p className="mt-3 font-mono text-[10px] text-white/35">Separate scheduled cleanup lane</p></div>
+const caseMarks = ['Kubernetes', 'Argo CD', 'Grafana']
+const projectMarks = ['Argo CD', 'Terraform']
+
+const expertiseIcons: Record<string, typeof Cloud> = {
+  'Cloud & Infrastructure': Cloud,
+  'Kubernetes & Platform': Boxes,
+  'IaC & GitOps': GitBranch,
+  'Observability & Reliability': Activity,
+  'Automation & Delivery': Terminal,
+  Databases: Database,
+  'Containers & Messaging': Container,
+}
+
+function Tags({ items }: { items: readonly string[] }) {
+  return <ul className="tags">{items.map((item) => <li key={item}><TechnologyMark name={item} />{item}</li>)}</ul>
 }
 
 function AutomationCard({ automation }: { automation: (typeof automations)[number] }) {
-  return <article className="min-w-0 border border-[#64e6a1]/25 p-5 sm:p-8 lg:p-10"><div className="flex min-w-0 flex-wrap items-start justify-between gap-4 border-b border-white/[0.1] pb-7"><div><p className={`${mono} text-[#64e6a1]`}>{automation.eyebrow}</p><h3 className="mt-4 text-3xl tracking-[-0.03em] sm:text-4xl">{automation.title}</h3></div><ArrowUpRight className="size-5 text-white/35" /></div><p className="mt-8 max-w-4xl leading-7 text-white/60">{automation.summary}</p><div className="mt-8 flex flex-wrap gap-2">{automation.stack.map((item) => <span key={item} className="border border-white/10 px-2.5 py-1.5 font-mono text-[10px] text-white/50">{item}</span>)}</div><div className="mt-12 grid gap-6 lg:grid-cols-2"><div className="border border-white/[0.1] p-6"><p className={`${mono} text-[#64e6a1]`}>Status panel</p><div className="mt-5 grid gap-3">{automation.status.map((item) => <div key={item.label} className={`border px-3 py-3 ${item.tone === 'pending' ? 'border-amber-300/35' : 'border-white/10'}`}><p className="text-sm text-white/80">{item.label}</p><p className="mt-1 text-sm leading-6 text-white/45">{item.detail}</p></div>)}</div></div><div className="border border-white/[0.1] p-6"><p className={`${mono} text-[#64e6a1]`}>Before / after</p><div className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2"><div className="min-w-0"><p className="text-sm text-white/75">Before · manual, 7 steps</p><ol className="mt-3 grid gap-2 text-sm leading-6 text-white/45">{automation.before.map((step, i) => <li key={step}><span className="mr-2 font-mono text-[#64e6a1]">0{i + 1}</span>{step}</li>)}</ol><p className="mt-4 text-sm leading-6 text-white/40">{automation.problems}</p></div><div><p className="text-sm text-white/75">After</p><p className="mt-3 leading-7 text-white/55">{automation.after}</p><p className="mt-5 border-l border-[#64e6a1] pl-4 text-sm leading-6 text-white/55">A single <code className="font-mono text-[#64e6a1]">full</code> run restores the database, creates all requested users, and whitelists all requested IPs, tagging everything it creates for audit and cleanup.</p></div></div></div></div><FlowDiagram automation={automation} /><div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_.85fr]"><div className="border border-white/[0.1] p-6"><p className={`${mono} text-[#64e6a1]`}>Input contract</p><div className="mt-5 grid gap-2">{automation.contract.map(([key, value]) => <div key={key} className="grid gap-2 border-b border-white/[0.07] py-2 sm:grid-cols-[.35fr_1fr]"><code className="font-mono text-xs text-white/75">{key}</code><span className="text-sm leading-6 text-white/45">{value}</span></div>)}</div><pre className="mt-6 max-w-full overflow-x-auto whitespace-pre-wrap break-words border border-white/10 bg-black/20 p-4 font-mono text-[11px] leading-6 text-[#bdebd0]"><code>{automation.example}</code></pre><p className="mt-3 text-xs text-white/35">One submit covers restore, users and IPs. Illustrative, with placeholders.</p></div><div className="border border-white/[0.1] p-6"><p className={`${mono} text-[#64e6a1]`}>Design decisions</p><div className="mt-5 grid gap-4">{automation.decisions.map(([decision, why]) => <div key={decision}><p className="text-sm text-white/75">{decision}</p><p className="mt-1 text-sm leading-6 text-white/45">{why}</p></div>)}</div></div></div><div className="mt-8 border border-white/[0.1] p-6"><p className={`${mono} text-[#64e6a1]`}>Engineering log</p><div className="mt-5 grid gap-4">{automation.log.map(([symptom, cause, fix], index) => <div key={symptom} className="grid gap-2 border-l border-[#64e6a1]/50 pl-4 sm:grid-cols-[.8fr_1fr_1fr]"><p className="text-sm text-white/80"><span className="mr-2 font-mono text-[#64e6a1]">0{index + 1}</span>{symptom}</p><p className="text-sm leading-6 text-white/45"><strong className="font-normal text-white/65">Cause:</strong> {cause}</p><p className="text-sm leading-6 text-white/45"><strong className="font-normal text-white/65">Fix:</strong> {fix}</p></div>)}</div></div><div className="mt-8 grid gap-6 lg:grid-cols-2"><div><p className={`${mono} text-[#64e6a1]`}>Safety and operations</p><ul className="mt-4 grid gap-3 text-sm leading-6 text-white/50">{automation.safety.map((item) => <li key={item} className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-[#64e6a1]" />{item}</li>)}</ul></div><div><p className={`${mono} text-amber-200/70`}>Planned</p><p className="mt-4 text-sm leading-7 text-white/50">{automation.planned}</p></div></div></article>
+  return (
+    <article className="automation surface">
+      <div className="card-icon brand-icon"><TechnologyMark name="MongoDB Atlas" /></div>
+      <h3>{automation.title}</h3>
+      <p>{automation.summary}</p>
+      <ol className="workflow" aria-label="Restore workflow">
+        {automation.flow.map((step) => <li key={step}>{step}</li>)}
+      </ol>
+      <details>
+        <summary>Explore the implementation</summary>
+        <div className="implementation">
+          <div>
+            <h4>Validation</h4>
+            <dl>{automation.status.map(({ label, detail }) => (
+              <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>
+            ))}</dl>
+          </div>
+          <div>
+            <h4>Before automation</h4>
+            <ol className="detail-list">{automation.before.map((step) => <li key={step}>{step}</li>)}</ol>
+            <p>{automation.problems}</p>
+            <h4>After automation</h4>
+            <p>{automation.after}</p>
+          </div>
+          <div>
+            <h4>Scheduled cleanup</h4>
+            <ol className="detail-list">{automation.cleanup.map((step) => <li key={step}>{step}</li>)}</ol>
+            <h4>Safety and operations</h4>
+            <ul className="detail-list">{automation.safety.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div>
+            <h4>Input contract</h4>
+            <dl>{automation.contract.map(([key, value]) => (
+              <div key={key}><dt><code>{key}</code></dt><dd>{value}</dd></div>
+            ))}</dl>
+            <pre><code>{automation.example}</code></pre>
+          </div>
+          <div>
+            <h4>Design decisions</h4>
+            <dl>{automation.decisions.map(([decision, reason]) => (
+              <div key={decision}><dt>{decision}</dt><dd>{reason}</dd></div>
+            ))}</dl>
+          </div>
+          <div>
+            <h4>Engineering log</h4>
+            <dl>{automation.log.map(([symptom, cause, fix]) => (
+              <div key={symptom}><dt>{symptom}</dt><dd>{cause} {fix}</dd></div>
+            ))}</dl>
+          </div>
+          <div>
+            <h4>Planned work</h4>
+            <p>{automation.planned}</p>
+          </div>
+        </div>
+      </details>
+      <Tags items={automation.stack} />
+    </article>
+  )
 }
 
 export default function Page() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [active, setActive] = useState('home')
-  useEffect(() => { const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)), { rootMargin: '-25% 0px -65% 0px' }); document.querySelectorAll('section[id], main[id], footer[id]').forEach((section) => observer.observe(section)); return () => observer.disconnect() }, [])
-  return <main id="home" className="min-h-screen overflow-x-hidden bg-[#0b0d0c] text-[#f3f4ed] selection:bg-[#64e6a1] selection:text-[#0b0d0c]"><nav className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#0b0d0c]/85 backdrop-blur-xl"><div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10"><a href="#home" className="font-mono text-sm tracking-[0.2em] text-[#64e6a1]">RA / 01</a><button className="rounded-md p-2 md:hidden" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button><div className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 top-full w-full flex-col gap-5 border-b border-white/[0.08] bg-[#0b0d0c] px-6 py-6 md:static md:flex md:w-auto md:flex-row md:border-0 md:bg-transparent md:p-0`}>{nav.map((item) => <a key={item} href={`#${item}`} onClick={() => setMenuOpen(false)} className={`font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${active === item ? 'text-[#64e6a1]' : 'text-white/50 hover:text-white'}`}>{item.replace('-', ' ')}</a>)}</div></div></nav><section className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-16 px-6 pb-24 pt-36 lg:grid-cols-[1.05fr_.95fr] lg:px-10"><div className="relative z-10"><p className="mb-7 font-mono text-xs uppercase tracking-[0.25em] text-[#64e6a1]">DevOps Engineer · Since 2021 · GCP · Azure · AWS</p><h1 className="max-w-3xl text-5xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-7xl lg:text-[6.5rem]">Building reliable infrastructure.<br /><span className="text-white/35">Automating everything repeatable.</span></h1><p className="mt-9 max-w-xl text-base leading-7 text-white/55">{siteConfig.summary}</p><div className="mt-10 flex flex-wrap items-center gap-5"><a href="#case-studies" className="rounded-full bg-[#64e6a1] px-6 py-3 text-sm font-medium text-[#0b0d0c]">Explore My Work <ArrowUpRight className="ml-2 inline size-4" /></a><a href={siteConfig.resume} className="font-mono text-xs uppercase tracking-widest text-white/60 underline decoration-white/20 underline-offset-8">Download Resume</a></div></div><div className="relative flex min-h-[420px] items-center justify-center border border-white/[0.08] bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] bg-[size:48px_48px] lg:min-h-[560px]"><svg viewBox="0 0 520 440" className="relative w-full max-w-xl" aria-label="Abstract connected infrastructure system"><g fill="none" stroke="#64e6a1" strokeOpacity=".45"><path d="M90 220h130l80-130 120 40v180l-120 40-80-130H90" /><path d="M220 220h80M300 90v130M300 350V220M420 130l-120 90 120 90" strokeDasharray="4 8" /></g><g fill="#0b0d0c" stroke="#64e6a1"><circle cx="90" cy="220" r="13" /><circle cx="220" cy="220" r="13" /><circle cx="300" cy="90" r="13" /><circle cx="300" cy="350" r="13" /><circle cx="420" cy="130" r="13" /><circle cx="420" cy="310" r="13" /></g><Cloud x="282" y="72" size="36" strokeWidth="1" color="#64e6a1" /></svg></div></section><section id="expertise" className="border-t border-white/[0.08] px-6 py-28 lg:px-10"><div className="mx-auto max-w-7xl"><p className={`${mono} text-[#64e6a1]`}>01 / capability map</p><h2 className="mt-5 max-w-xl text-4xl tracking-[-0.04em] sm:text-6xl">The systems behind the work.</h2><div className="mt-16 grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">{expertise.map((group) => <div key={group.name} className="bg-[#0b0d0c] p-7"><h3 className="text-lg text-white/90">{group.name}</h3><div className="mt-6 flex flex-wrap gap-2">{group.items.map((item) => <span key={item} className="border border-white/10 px-2.5 py-1.5 font-mono text-[10px] text-white/50">{item}</span>)}</div></div>)}</div></div></section><section id="case-studies" className="border-t border-white/[0.08] px-6 py-28 lg:px-10"><div className="mx-auto max-w-7xl"><p className={`${mono} text-[#64e6a1]`}>02 / selected work</p><h2 className="mt-5 max-w-3xl text-4xl tracking-[-0.04em] sm:text-6xl">Systems work, documented with evidence.</h2><div className="mt-16 grid gap-6"><article className="border border-white/[0.1] p-7 sm:p-10"><p className={`${mono} text-[#64e6a1]`}>CASE 01 · Client engagement</p><h3 className="mt-4 text-3xl">Multi-Cluster Kubernetes Platform</h3><p className="mt-6 max-w-3xl leading-7 text-white/55">A multi-cluster AKS platform spanning multiple Azure subscriptions and environments required reliable operations, automation, observability, and cost governance.</p></article><article className="border border-white/[0.1] p-7 sm:p-10"><p className={`${mono} text-[#64e6a1]`}>CASE 02 · Client engagement</p><h3 className="mt-4 text-3xl">GitOps and Platform Automation</h3><p className="mt-6 max-w-3xl leading-7 text-white/55">Adopted GitOps with Crossplane and Kustomize managed through ArgoCD, and built Argo Workflows automation for PostgreSQL backup/restore and user provisioning.</p><a href="#automations" className="mt-5 inline-block text-sm text-[#64e6a1] underline underline-offset-4">See the full automation write-up in Automations.</a></article></div></div></section><section id="automations" className="border-t border-white/[0.08] px-6 py-28 lg:px-10"><div className="mx-auto max-w-7xl"><p className={`${mono} text-[#64e6a1]`}>03 / automations</p><h2 className="mt-5 max-w-3xl text-4xl tracking-[-0.04em] sm:text-6xl">Operational work, made self-service.</h2><div className="mt-16 grid gap-6">{automations.map((automation) => <AutomationCard key={automation.title} automation={automation} />)}</div></div></section><section id="experience" className="border-t border-white/[0.08] px-6 py-28 lg:px-10"><div className="mx-auto max-w-7xl"><p className={`${mono} text-[#64e6a1]`}>04 / experience</p><div className="mt-14 divide-y divide-white/[0.1]">{experience.map((role) => <article key={role.company} className="grid gap-6 py-10 lg:grid-cols-[.3fr_1fr]"><div><h3 className="text-2xl">{role.company}</h3><p className="mt-2 font-mono text-xs text-white/40">{role.dates}</p></div><div><p className="font-mono text-xs uppercase tracking-widest text-[#64e6a1]">{role.title}</p><div className="mt-7 grid gap-8 border-l border-white/[0.12] pl-6">{role.engagements.map((engagement) => <div key={engagement.label + engagement.dates}><div className="flex flex-wrap gap-4"><p className="font-mono text-xs uppercase tracking-widest text-white/75">{engagement.label}</p><p className="font-mono text-xs text-white/40">{engagement.dates}</p></div><ul className="mt-4 grid gap-3 text-white/55">{engagement.details.map((point) => <li key={point} className="flex gap-3 leading-7"><Check className="mt-1 size-4 shrink-0 text-[#64e6a1]" />{point}</li>)}</ul></div>)}</div></div></article>)}</div></div></section><section id="projects" className="border-t border-white/[0.08] px-6 py-28 lg:px-10"><div className="mx-auto max-w-7xl"><p className={`${mono} text-[#64e6a1]`}>05 / projects</p><h2 className="mt-5 text-4xl sm:text-6xl">Compact builds, clear foundations.</h2><div className="mt-14 grid gap-5 lg:grid-cols-2">{projects.map((project) => <article key={project.title} className="border border-white/[0.1] p-7"><h3 className="text-2xl">{project.title}</h3><p className="mt-4 leading-7 text-white/55">{project.description}</p><p className="mt-8 border-t border-white/[0.1] pt-5 font-mono text-[10px] uppercase leading-6 tracking-widest text-white/40">{project.stack}</p></article>)}</div></div></section><footer id="contact" className="border-t border-white/[0.08] px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl"><p className={`${mono} text-[#64e6a1]`}>06 / contact</p><h2 className="mt-5 max-w-2xl text-5xl tracking-[-0.05em] sm:text-7xl">Let&apos;s build systems that stay understandable.</h2><div className="mt-10 flex flex-wrap gap-8 font-mono text-xs uppercase tracking-widest"><a href={`mailto:${siteConfig.email}`} className="text-white/65 underline decoration-[#64e6a1] underline-offset-8">Email</a><a href={siteConfig.linkedin} target="_blank" rel="noreferrer" className="text-white/65 underline decoration-[#64e6a1] underline-offset-8">LinkedIn</a><a href={siteConfig.github} target="_blank" rel="noreferrer" className="text-white/65 underline decoration-[#64e6a1] underline-offset-8">GitHub</a><a href={siteConfig.resume} className="text-white/65 underline decoration-[#64e6a1] underline-offset-8">Download Resume</a></div><div className="mt-24 flex justify-between border-t border-white/[0.1] pt-6 font-mono text-[10px] uppercase tracking-widest text-white/35"><span>{siteConfig.name} · {siteConfig.location}</span><span>Cloud infrastructure · Since 2021</span></div></div></footer></main>
+  return (
+    <div className="portfolio" id="home">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <nav className="shell site-nav" aria-label="Primary">
+          <a className="wordmark" href="#home"><Terminal size={19} aria-hidden="true" /> {siteConfig.name}</a>
+          <div className="nav-links">
+            {navigation.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </div>
+          <a className="nav-resume" href={siteConfig.resume}><Download size={16} aria-hidden="true" /> Résumé</a>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section className="hero shell" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow">{siteConfig.role}</p>
+            <h1 id="hero-title">{siteConfig.name}</h1>
+            <p className="hero-lead">I build and operate cloud platforms.</p>
+            <p>{siteConfig.summary}</p>
+            <div className="hero-actions">
+              <a className="action primary-action" href="#case-studies">Explore my work</a>
+              <a className="action secondary-action" href={siteConfig.resume} download><Download size={17} aria-hidden="true" /> Download résumé</a>
+            </div>
+            <p className="location"><MapPin size={16} aria-hidden="true" /> {siteConfig.location}</p>
+          </div>
+          <PlatformMap />
+        </section>
+
+        <section className="section shell" id="case-studies">
+          <h2>Selected work</h2>
+          <div className="case-grid">
+            {caseStudies.map(({ title, description, tags }, index) => {
+              return (
+                <article className="surface case-card" key={title}>
+                  <div className="card-icon brand-icon"><TechnologyMark name={caseMarks[index]} /></div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <Tags items={tags} />
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="section shell" id="automations">
+          <h2>Automation case study</h2>
+          {automations.map((automation) => <AutomationCard key={automation.title} automation={automation} />)}
+        </section>
+
+        <section className="section shell" id="expertise">
+          <h2>Technical expertise</h2>
+          <div className="expertise-grid">
+            {expertise.map(({ name, items }) => {
+              const Icon = expertiseIcons[name] ?? Layers
+              return (
+                <article className="surface expertise-card" key={name}>
+                  <div className="card-icon"><Icon aria-hidden="true" /></div>
+                  <h3>{name}</h3>
+                  <Tags items={items} />
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="section shell" id="experience">
+          <h2>Experience</h2>
+          {experience.map((role) => (
+            <article className="experience surface" key={role.company}>
+              <div>
+                <div className="card-icon"><Layers aria-hidden="true" /></div>
+                <h3>{role.company}</h3>
+                <p>{role.title}</p>
+                <p className="date">{role.dates}</p>
+              </div>
+              <div className="timeline">
+                {role.engagements.map(({ label, dates, details }, index) => (
+                  <details key={dates} open={index === 0}>
+                    <summary>{label} <span className="date">{dates}</span></summary>
+                    <ul className="detail-list">
+                      {details.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="section shell" id="projects">
+          <h2>Projects</h2>
+          <div className="project-grid">
+            {projects.map(({ title, description, stack }, index) => (
+              <article className="case-card surface" key={title}>
+                <div className="card-icon brand-icon"><TechnologyMark name={projectMarks[index]} /></div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <Tags items={stack.split(' · ')} />
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="section shell" id="contact">
+        <div className="contact surface">
+          <div>
+            <h2>Get in touch</h2>
+            <a className="email-link" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+          </div>
+          <div className="contact-links">
+            <a className="action secondary-action" href={siteConfig.linkedin}>LinkedIn</a>
+            <a className="action secondary-action" href={siteConfig.github}>GitHub</a>
+          </div>
+        </div>
+        <p className="location">{siteConfig.name} · {siteConfig.location}</p>
+      </footer>
+    </div>
+  )
 }
