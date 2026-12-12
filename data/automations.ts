@@ -9,15 +9,14 @@ export const automations = [{
     { label: 'Validated on the cluster', detail: 'Read-only verify action: clone repo, install tools, read secrets, authenticate, and confirm both projects.', tone: 'validated' },
     { label: 'Validated against live Atlas', detail: 'whitelist, create-user, and cleanup loop from a local test run.', tone: 'validated' },
     { label: 'Dry-run validated', detail: 'restore prints the exact mongodump/mongorestore commands without running them.', tone: 'dry' },
-    { label: 'End-to-end validated', detail: 'Real restore/full run completed successfully on the cluster.', tone: 'done' },
   ] as AutomationStatus[],
   before: ['Whitelist requester IP on source and destination', 'Connect both clusters in Compass', 'Fetch admin password from the cloud key vault', 'Find database name when only a tenant ID is given', 'mongodump from source', 'mongorestore --drop into destination', 'Create DB user and share connection string'],
   problems: 'Every step was manual, shift-dependent, error-prone, and requests arrived without standard inputs, causing back-and-forth.',
   after: 'One parameterized workflow submit with a standard input contract.',
   flow: ['Ticket inputs', 'Argo WorkflowTemplate', 'Runtime image + repo clone', 'Action dispatcher', 'Atlas Admin API', 'mongodump / mongorestore', 'Credentials block'],
-  cleanup: ['Scheduled CronWorkflow', 'Find tagged IPs and users', 'Match ticket, requester, timestamp', 'Expire temporary access'],
+  cleanup: ['Scheduled CronWorkflow', 'Find tagged IPs and users', 'Check age from creation timestamp', 'Expire temporary access'],
   contract: [
-    ['action', 'required: full | restore | whitelist | create-user | verify'], ['env', 'required; selects source project and connection secret'], ['sourceDbName / tenantId', 'one required'], ['collections', 'optional CSV; empty means whole database'], ['requesterIp', 'comma-separated IP or CIDR list'], ['dbUsername', 'comma-separated username list'], ['ticketId / requester', 'audit metadata'], ['drop', 'optional; defaults to true'],
+    ['action', 'required: full | restore | whitelist | create-user | verify'], ['env', 'required; selects source project and connection secret'], ['sourceDbName / tenantId', 'one required for full, restore, or create-user; tenant ID resolves the database name'], ['collections', 'optional CSV; empty means whole database'], ['requesterIp', 'comma-separated IP or CIDR list; required for whitelist, optional for full'], ['dbUsername', 'comma-separated username list; required for full or create-user'], ['ticketId / requester', 'audit metadata'], ['drop', 'optional; defaults to true'],
   ],
   example: 'argo submit --from workflowtemplate/<template-name> -p action=full -p env=<env> -p sourceDbName=<source-db-name> -p dbUsername="<user-1>, <user-2>" -p requesterIp="<ip-1>, <ip-2>" -p ticketId=<ticket-id> -p requester=<requester>',
   decisions: [

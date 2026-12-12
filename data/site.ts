@@ -31,22 +31,19 @@ export const navigation = [
 
 export const caseStudies = [
   {
-    index: '01',
-    title: 'Multi-cluster AKS platform operations',
-    description: 'Manage a multi-cluster AKS platform across multiple Azure subscriptions and environments, owning reliability, automation, observability, and cost governance.',
-    tags: ['AKS', 'Azure', 'Observability'],
+    mark: 'Kubernetes',
+    title: 'Operate multi-cluster Kubernetes',
+    evidence: 'Azure AKS across subscriptions and environments.',
   },
   {
-    index: '02',
-    title: 'GitOps workflow adoption',
-    description: 'Adopted a GitOps workflow using Crossplane and Kustomize managed through ArgoCD, and built Argo Workflows automation to replace manual PostgreSQL backup/restore and user provisioning.',
-    tags: ['Crossplane', 'ArgoCD', 'Argo Workflows'],
+    mark: 'Argo CD',
+    title: 'Automate database operations',
+    evidence: 'Self-service restores and access provisioning with Argo Workflows.',
   },
   {
-    index: '03',
-    title: 'Operational diagnostics & cost governance',
-    description: 'Diagnosed a Grafana Alloy metrics duplicate-scraping incident and led a storage-cost root-cause analysis that identified storage as approximately 99.7% of resource group spend.',
-    tags: ['Grafana Alloy', 'Fluent Bit', 'Cost'],
+    mark: 'Grafana',
+    title: 'Find the source of cloud costs',
+    evidence: 'Traced roughly 99.7% of one Azure resource group’s spend to storage.',
   },
 ]
 
