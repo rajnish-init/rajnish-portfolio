@@ -47,9 +47,10 @@ export default function Page() {
   const now = new Date()
   const stats = getStats(now)
   const timeline = getTimeline(now)
+  const [headlineStart, headlineEmphasis, headlineEnd] = siteConfig.headline.split(/(multi-cluster Kubernetes)/)
 
   return (
-    <div className="portfolio" id="home">
+    <div className="portfolio platform-theme" id="home">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <nav className="shell site-nav" aria-label="Primary">
@@ -67,7 +68,7 @@ export default function Page() {
           <section className="hero shell" aria-labelledby="hero-title">
             <div className="hero-copy">
               <p className="eyebrow">{siteConfig.name} · {siteConfig.role}</p>
-              <h1 id="hero-title">{siteConfig.headline}</h1>
+              <h1 id="hero-title">{headlineStart}<span className="hero-emphasis">{headlineEmphasis}</span>{headlineEnd}</h1>
               <SpecialtyTicker items={specialties} />
               <div className="hero-actions">
                 <a className="action primary-action" href={`mailto:${siteConfig.email}`}><Mail size={17} aria-hidden="true" /> Email me</a>
@@ -99,21 +100,28 @@ export default function Page() {
         </WorkFocusProvider>
 
         <section className="shell" id="observability" aria-labelledby="observability-preview">
-          <Link href="/observability" className="grid items-center gap-6 rounded-2xl border border-[#305166] bg-[#101c2e] p-6 hover:border-[#7ef4d5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7ef4d5] md:grid-cols-[3fr_2fr] md:p-9">
-            <div>
-              <h2 id="observability-preview" className="my-3 text-3xl font-semibold tracking-tight">Kubernetes observability</h2>
-              <p className="text-[#b1c1d7]">Follow metrics, logs and traces through the multi-cluster AKS observability stack, then replay an alert from a fired rule to Teams.</p>
-              <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#7ef4d5]">Explore observability <ArrowUpRight size={17} aria-hidden /></span>
+          <Link href="/observability" className="observability-preview">
+            <div className="observability-preview-copy">
+              <h2 id="observability-preview">Kubernetes <span>observability</span></h2>
+              <p>Follow metrics, logs and traces through the multi-cluster AKS observability stack, then replay an alert from a fired rule to Teams.</p>
+              <span className="observability-preview-cta">Explore observability <ArrowUpRight size={17} aria-hidden="true" /></span>
             </div>
-            <svg viewBox="0 0 340 132" className="w-full" aria-hidden="true">
-              {[['Metrics','#67e8f9','M14 23h24l8 -8 8 16 8 -8h24l10 -16 9 28 10 -12h37'],['Logs','#fcd34d','M14 66h24m9 0h4m8 0h35m10 0h8m9 0h31'],['Traces','#c4b5fd','M14 101h138M29 110h76m10 0h26M46 119h53']].map(([label,color,d],i) => (
-                <g key={label}>
-                  <path d={d} stroke={color} strokeWidth="3" strokeLinecap="round" fill="none"/>
-                  <path d={`M155 ${23+i*43} C190 ${23+i*43} 180 66 198 66 S208 ${23+i*43} 219 ${23+i*43}`} fill="none" stroke={color} strokeDasharray="3 4"/>
-                  <text x="230" y={28+i*43} fontSize="15" fontFamily="monospace" fill={color}>{label}</text>
-                </g>
-              ))}
-            </svg>
+            <div className="observability-preview-visual" aria-hidden="true">
+              <span className="observability-preview-core" />
+              <svg viewBox="0 0 186 114" className="observability-preview-lines" focusable="false">
+                {[
+                  { label: 'Metrics', color: '#98e9ff', y: 21, path: 'M0 57h26l24-36h43' },
+                  { label: 'Logs', color: '#ffd381', y: 57, path: 'M0 57h93' },
+                  { label: 'Traces', color: '#d5b9ff', y: 93, path: 'M0 57h26l24 36h43' },
+                ].map(({ label, color, y, path }) => (
+                  <g key={label} fill={color}>
+                    <path d={path} fill="none" stroke={color} strokeOpacity=".65" />
+                    <circle cx="93" cy={y} r="2.5" />
+                    <text x="107" y={y + 5}>{label}</text>
+                  </g>
+                ))}
+              </svg>
+            </div>
           </Link>
         </section>
 

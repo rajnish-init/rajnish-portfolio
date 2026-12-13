@@ -8,7 +8,7 @@ import styles from './platform-map.module.css'
 
 export default function PlatformMap() {
   return (
-    <div className={styles.page}>
+    <div className={`platform-theme ${styles.page}`}>
       <header className={styles.nav}>
         <div className={styles.shell}>
           <Link href="/"><ArrowLeft size={16} aria-hidden="true" /> Rajnish Anand</Link>
