@@ -2,7 +2,8 @@ import { Activity, Boxes, Cloud, Container, Database, Download, GitBranch, Layer
 import { PlatformMap } from '@/components/platform-map'
 import { TechnologyMark } from '@/components/technology-mark'
 import { AtlasRestoreCaseStudy } from '@/components/atlas-restore-case-study'
-import { caseStudies, expertise, experience, projects, siteConfig } from '@/data/site'
+import { expertise, experience, projects, siteConfig } from '@/data/site'
+import { work } from '@/data/work'
 
 const navigation = [
   ['case-studies', 'Work'],
@@ -10,8 +11,6 @@ const navigation = [
   ['experience', 'Experience'],
   ['contact', 'Contact'],
 ]
-
-const projectMarks = ['Argo CD', 'Terraform']
 
 const expertiseIcons: Record<string, typeof Cloud> = {
   'Cloud & Infrastructure': Cloud,
@@ -56,9 +55,9 @@ export default function Page() {
           <section className="selected-work" id="case-studies" aria-labelledby="selected-work-title">
             <h2 id="selected-work-title">Selected work</h2>
             <div className="work-list">
-              {caseStudies.map(({ mark, title, evidence }) => (
+              {work.slice(0, 3).map(({ stack, title, outcome: evidence }) => (
                 <article className="surface work-item" key={title}>
-                  <div className="card-icon brand-icon"><TechnologyMark name={mark} /></div>
+                  <div className="card-icon brand-icon"><TechnologyMark name={stack[0]} /></div>
                   <div>
                     <h3>{title}</h3>
                     <p>{evidence}</p>
@@ -81,13 +80,13 @@ export default function Page() {
           <details className="tool-inventory surface">
             <summary>Browse tools by specialty</summary>
             <div className="expertise-grid">
-              {expertise.map(({ name, items }) => {
+              {expertise.map(({ name, tools, practices }) => {
                 const Icon = expertiseIcons[name] ?? Layers
                 return (
                   <article className="surface expertise-card" key={name}>
                     <div className="card-icon"><Icon aria-hidden="true" /></div>
                     <h3>{name}</h3>
-                    <Tags items={items} />
+                    <Tags items={[...tools, ...practices]} />
                   </article>
                 )
               })}
@@ -124,9 +123,9 @@ export default function Page() {
         <section className="section shell" id="projects">
           <h2>Projects</h2>
           <div className="project-grid">
-            {projects.map(({ title, description, stack }, index) => (
+            {projects.map(({ title, description, stack }) => (
               <article className="case-card surface" key={title}>
-                <div className="card-icon brand-icon"><TechnologyMark name={projectMarks[index]} /></div>
+                <div className="card-icon brand-icon"><TechnologyMark name={stack.split(' · ')[0]} /></div>
                 <h3>{title}</h3>
                 <Tags items={stack.split(' · ')} />
                 <details className="project-details">
