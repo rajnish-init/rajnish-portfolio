@@ -6,19 +6,27 @@ export const siteConfig = {
   github: 'https://github.com/rajnish-init',
   location: 'Dhanbad, India',
   resume: '/Rajnish_Anand_Resume.pdf',
+  headline: 'I run multi-cluster Kubernetes and turn manual operations into self-service workflows.',
   summary:
     'I work across cloud infrastructure, Kubernetes platforms, GitOps delivery, automation, and observability to make systems more reliable, maintainable, and easier to operate.',
 }
 
+// `tools` are named technologies (counted in stats); `practices` are skills that are not products.
+// `short` labels the capability map; `aliases` map common names in project stacks to this domain.
 export const expertise = [
-  { name: 'Cloud & Infrastructure', items: ['GCP', 'Azure', 'AWS', 'Linux (Ubuntu)', 'Azure Resource Graph', 'Azure Cost Management'] },
-  { name: 'Kubernetes & Platform', items: ['AKS (multi-cluster, multi-subscription)', 'kubectl', 'Helm', 'Envoy Gateway / Gateway API'] },
-  { name: 'IaC & GitOps', items: ['Terraform', 'Terraform Cloud', 'Crossplane (Compositions/Claims)', 'ArgoCD', 'Kustomize', 'Argo Workflows', 'Sealed Secrets'] },
-  { name: 'Observability & Reliability', items: ['Grafana', 'Loki', 'Mimir', 'Grafana Alloy', 'Datadog', 'OpenTelemetry', 'TraceQL', 'Fluent Bit', 'distributed tracing'] },
-  { name: 'Automation & Delivery', items: ['Bash', 'Python', 'Git', 'GitHub', 'GitHub Actions', 'CI/CD pipelines', 'runbook authoring'] },
-  { name: 'Databases', items: ['PostgreSQL', 'MongoDB Atlas', 'Atlas Admin API', 'access/user provisioning', 'IP whitelisting'] },
-  { name: 'Containers & Messaging', items: ['Docker (distroless builds)', 'Kafka'] },
-]
+  { name: 'Cloud & Infrastructure', short: 'Cloud', tools: ['GCP', 'Azure', 'AWS', 'Linux (Ubuntu)', 'Azure Resource Graph', 'Azure Cost Management'], practices: [] },
+  { name: 'Kubernetes & Platform', short: 'Kubernetes', aliases: ['Kubernetes'], tools: ['AKS (multi-cluster, multi-subscription)', 'kubectl', 'Helm', 'Envoy Gateway / Gateway API'], practices: [] },
+  { name: 'IaC & GitOps', short: 'IaC & GitOps', tools: ['Terraform', 'Terraform Cloud', 'Crossplane (Compositions/Claims)', 'ArgoCD', 'Kustomize', 'Argo Workflows', 'Sealed Secrets'], practices: [] },
+  { name: 'Observability & Reliability', short: 'Observability', tools: ['Grafana', 'Loki', 'Mimir', 'Grafana Alloy', 'Datadog', 'OpenTelemetry', 'TraceQL', 'Fluent Bit'], practices: ['distributed tracing'] },
+  { name: 'Automation & Delivery', short: 'Automation', tools: ['Bash', 'Python', 'Git', 'GitHub', 'GitHub Actions'], practices: ['CI/CD pipelines', 'runbook authoring'] },
+  { name: 'Databases', short: 'Databases', tools: ['PostgreSQL', 'MongoDB Atlas', 'Atlas Admin API'], practices: ['access/user provisioning', 'IP whitelisting'] },
+  { name: 'Containers & Messaging', short: 'Containers', tools: ['Docker (distroless builds)', 'Kafka'], practices: [] },
+] as const satisfies readonly { name: string; short: string; aliases?: readonly string[]; tools: readonly string[]; practices: readonly string[] }[]
+
+// Cycled once under the headline. Phrased from the experience entries below.
+export const specialties = ['multi-cluster AKS', 'GitOps delivery', 'observability', 'cloud cost analysis', 'self-service automation']
+
+export const cloudProviders = ['GCP', 'Azure', 'AWS']
 
 export const navigation = [
   { label: 'Home', href: '#home' },
@@ -29,36 +37,15 @@ export const navigation = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export const caseStudies = [
-  {
-    index: '01',
-    title: 'Multi-cluster AKS platform operations',
-    description: 'Manage a multi-cluster AKS platform across multiple Azure subscriptions and environments, owning reliability, automation, observability, and cost governance.',
-    tags: ['AKS', 'Azure', 'Observability'],
-  },
-  {
-    index: '02',
-    title: 'GitOps workflow adoption',
-    description: 'Adopted a GitOps workflow using Crossplane and Kustomize managed through ArgoCD, and built Argo Workflows automation to replace manual PostgreSQL backup/restore and user provisioning.',
-    tags: ['Crossplane', 'ArgoCD', 'Argo Workflows'],
-  },
-  {
-    index: '03',
-    title: 'Operational diagnostics & cost governance',
-    description: 'Diagnosed a Grafana Alloy metrics duplicate-scraping incident and led a storage-cost root-cause analysis that identified storage as approximately 99.7% of resource group spend.',
-    tags: ['Grafana Alloy', 'Fluent Bit', 'Cost'],
-  },
-]
-
 export const experience = [
   {
     company: 'Vizualytic Data Solutions',
     dates: 'Apr 2021 – Present',
     title: 'DevOps Engineer',
     engagements: [
-      { label: 'Client engagement', dates: 'Apr 2025 – Present', details: ['Manage a multi-cluster AKS platform across multiple Azure subscriptions and environments.', 'Built Bash-based automation for cross-subscription resource scanning and cluster health checks with Teams webhook alerting.', 'Adopted GitOps with Crossplane and Kustomize managed through ArgoCD, and built Argo Workflows automation to replace manual PostgreSQL backup/restore and user provisioning.', 'Self-service MongoDB Atlas Flex restore automation using Argo Workflows (see Automations).', 'Led migration planning from Kubernetes Ingress to Envoy Gateway / Gateway API.', 'Diagnosed Grafana Alloy duplicate scraping and led a storage-cost root-cause analysis that identified storage as approximately 99.7% of resource-group spend.'] },
-      { label: 'Client engagement', dates: 'Apr 2024 – Mar 2025', details: ['Monitored production service health and responded to incidents using Datadog dashboards, monitors, and alerting.', 'Used GitHub and GitHub Actions to build and maintain CI pipelines supporting reliable, repeatable deployments.', 'Investigated performance issues and reduced incident response time through Datadog-based troubleshooting and root-cause analysis.'] },
-      { label: 'Core role', dates: 'Apr 2021 – Mar 2024', details: ['Assisted in day-to-day operations of cloud infrastructure across GCP, Azure, and AWS.', 'Supported CI/CD pipeline setup and maintenance using Git, GitHub, and ArgoCD.', 'Wrote automation and DevOps scripts to reduce manual, repetitive operational work.'] },
+      { label: 'Client engagement', focus: 'Multi-cluster Azure/AKS platform', dates: 'Apr 2025 – Present', details: ['Manage a multi-cluster AKS platform across multiple Azure subscriptions and environments.', 'Built Bash-based automation for cross-subscription resource scanning and cluster health checks with Teams webhook alerting.', 'Adopted GitOps with Crossplane and Kustomize managed through ArgoCD, and built Argo Workflows automation to replace manual PostgreSQL backup/restore and user provisioning.', 'Self-service MongoDB Atlas Flex restore automation using Argo Workflows (see Automations).', 'Led migration planning from Kubernetes Ingress to Envoy Gateway / Gateway API.', 'Diagnosed Grafana Alloy duplicate scraping and led a storage-cost root-cause analysis that identified storage as approximately 99.7% of resource-group spend.'] },
+      { label: 'Client engagement', focus: 'Production monitoring and CI', dates: 'Apr 2024 – Mar 2025', details: ['Monitored production service health and responded to incidents using Datadog dashboards, monitors, and alerting.', 'Used GitHub and GitHub Actions to build and maintain CI pipelines supporting reliable, repeatable deployments.', 'Investigated performance issues and reduced incident response time through Datadog-based troubleshooting and root-cause analysis.'] },
+      { label: 'Core role', focus: 'Cloud operations and CI/CD', dates: 'Apr 2021 – Mar 2024', details: ['Assisted in day-to-day operations of cloud infrastructure across GCP, Azure, and AWS.', 'Supported CI/CD pipeline setup and maintenance using Git, GitHub, and ArgoCD.', 'Wrote automation and DevOps scripts to reduce manual, repetitive operational work.'] },
     ],
   },
 ]
