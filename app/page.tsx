@@ -1,4 +1,5 @@
 import { Activity, ArrowUpRight, Boxes, Cloud, Container, Database, Download, GitBranch, Layers, Mail, MapPin, Terminal } from 'lucide-react'
+import Link from 'next/link'
 import { PlatformMap } from '@/components/platform-map'
 import { TechnologyMark } from '@/components/technology-mark'
 import { AtlasRestoreCaseStudy } from '@/components/atlas-restore-case-study'
@@ -55,6 +56,7 @@ export default function Page() {
           <a className="wordmark" href="#home"><Terminal size={19} aria-hidden="true" /> {siteConfig.name}</a>
           <div className="nav-links">
             {navigation.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+            <Link href="/observability">Observability</Link>
           </div>
           <a className="nav-resume" href={siteConfig.resume}><Download size={16} aria-hidden="true" /> Résumé</a>
         </nav>
@@ -95,6 +97,25 @@ export default function Page() {
             </div>
           </section>
         </WorkFocusProvider>
+
+        <section className="shell" id="observability" aria-labelledby="observability-preview">
+          <Link href="/observability" className="grid items-center gap-6 rounded-2xl border border-[#305166] bg-[#101c2e] p-6 hover:border-[#7ef4d5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7ef4d5] md:grid-cols-[3fr_2fr] md:p-9">
+            <div>
+              <h2 id="observability-preview" className="my-3 text-3xl font-semibold tracking-tight">Kubernetes observability</h2>
+              <p className="text-[#b1c1d7]">Follow metrics, logs and traces through the multi-cluster AKS observability stack, then replay an alert from a fired rule to Teams.</p>
+              <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#7ef4d5]">Explore observability <ArrowUpRight size={17} aria-hidden /></span>
+            </div>
+            <svg viewBox="0 0 340 132" className="w-full" aria-hidden="true">
+              {[['Metrics','#67e8f9','M14 23h24l8 -8 8 16 8 -8h24l10 -16 9 28 10 -12h37'],['Logs','#fcd34d','M14 66h24m9 0h4m8 0h35m10 0h8m9 0h31'],['Traces','#c4b5fd','M14 101h138M29 110h76m10 0h26M46 119h53']].map(([label,color,d],i) => (
+                <g key={label}>
+                  <path d={d} stroke={color} strokeWidth="3" strokeLinecap="round" fill="none"/>
+                  <path d={`M155 ${23+i*43} C190 ${23+i*43} 180 66 198 66 S208 ${23+i*43} 219 ${23+i*43}`} fill="none" stroke={color} strokeDasharray="3 4"/>
+                  <text x="230" y={28+i*43} fontSize="15" fontFamily="monospace" fill={color}>{label}</text>
+                </g>
+              ))}
+            </svg>
+          </Link>
+        </section>
 
         <section className="section shell" id="automations">
           <h2>Automation case study</h2>
