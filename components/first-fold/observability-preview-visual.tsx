@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 const signals = [
   { label: 'Metrics', color: '#98e9ff', y: 21, path: 'M0 57h26l24-36h43' },
@@ -8,7 +8,7 @@ const signals = [
   { label: 'Traces', color: '#d5b9ff', y: 93, path: 'M0 57h26l24 36h43' },
 ]
 
-export function ObservabilityPreviewVisual() {
+function usePreviewVisibility() {
   const visualRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
 
@@ -24,6 +24,12 @@ export function ObservabilityPreviewVisual() {
     return () => observer.disconnect()
   }, [])
 
+  return { visualRef, inView }
+}
+
+export function ObservabilityPreviewVisual() {
+  const { visualRef, inView } = usePreviewVisibility()
+
   return (
     <div ref={visualRef} className="observability-preview-visual" data-in-view={inView} aria-hidden="true">
       <span className="observability-preview-core" />
@@ -38,6 +44,33 @@ export function ObservabilityPreviewVisual() {
           </g>
         ))}
       </svg>
+    </div>
+  )
+}
+
+const alertHops = ['Alertmanager', 'prom2teams', 'Power Automate', 'Teams']
+const alertHopInterval = 420
+
+export function AlertPreview() {
+  const { visualRef, inView } = usePreviewVisibility()
+
+  return (
+    <div ref={visualRef} className="observability-alert-preview" data-in-view={inView}>
+      <span id="observability-alert-label" className="observability-alert-label">Simulated alert</span>
+      <ol className="observability-alert-route" aria-labelledby="observability-alert-label" role="list">
+        <li className="observability-alert-sources">
+          <span className="observability-alert-source">Mimir</span>
+          <span className="sr-only"> or </span>
+          <span className="observability-alert-source">Loki</span>
+        </li>
+        {alertHops.map((hop, index) => (
+          <li className="observability-alert-hop" key={hop}
+            style={{ '--alert-arrival': (index + 1) * alertHopInterval + 'ms' } as CSSProperties}>
+            <span className="observability-alert-wire" aria-hidden="true"><span /></span>
+            <span className="observability-alert-node">{hop}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
