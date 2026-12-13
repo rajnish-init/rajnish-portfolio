@@ -6,6 +6,7 @@ export const siteConfig = {
   github: 'https://github.com/rajnish-init',
   location: 'Dhanbad, India',
   resume: '/Rajnish_Anand_Resume.pdf',
+  headline: 'I run multi-cluster Kubernetes and turn manual operations into self-service workflows.',
   summary:
     'I work across cloud infrastructure, Kubernetes platforms, GitOps delivery, automation, and observability to make systems more reliable, maintainable, and easier to operate.',
 }

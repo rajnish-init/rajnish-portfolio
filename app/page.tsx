@@ -1,13 +1,19 @@
-import { Activity, Boxes, Cloud, Container, Database, Download, GitBranch, Layers, MapPin, Terminal } from 'lucide-react'
+import { Activity, ArrowUpRight, Boxes, Cloud, Container, Database, Download, GitBranch, Layers, Mail, MapPin, Terminal } from 'lucide-react'
 import { PlatformMap } from '@/components/platform-map'
 import { TechnologyMark } from '@/components/technology-mark'
 import { AtlasRestoreCaseStudy } from '@/components/atlas-restore-case-study'
-import { expertise, experience, projects, siteConfig } from '@/data/site'
+import { expertise, experience, projects, siteConfig, specialties } from '@/data/site'
 import { work } from '@/data/work'
+import { domains, domainsForWork, getStats, getTimeline, workDomainIndex } from '@/lib/portfolio'
+import { CapabilityMap } from '@/components/first-fold/capability-map'
+import { CareerTimeline, SpecialtyTicker, StatStrip } from '@/components/first-fold/hero-parts'
+import { GitHubActivity } from '@/components/first-fold/github-activity'
+import { WorkFocusProvider } from '@/components/first-fold/work-focus'
+import { WorkShowcase } from '@/components/first-fold/work-showcase'
 
 const navigation = [
-  ['case-studies', 'Work'],
-  ['expertise', 'Expertise'],
+  ['work', 'Work'],
+  ['capabilities', 'Capabilities'],
   ['experience', 'Experience'],
   ['contact', 'Contact'],
 ]
@@ -26,7 +32,21 @@ function Tags({ items }: { items: readonly string[] }) {
   return <ul className="tags">{items.map((item) => <li key={item}><TechnologyMark name={item} /><span>{item}</span></li>)}</ul>
 }
 
+const shortName = new Map(domains.map(({ name, short }) => [name, short]))
+const showcase = work.map((item, index) => ({
+  ...item,
+  number: String(index + 1).padStart(2, '0'),
+  domains: domainsForWork(item).map((name) => shortName.get(name) ?? name),
+}))
+const mapWork = showcase.map(({ slug, number, title, href }) => ({ slug, number, title, href }))
+const relations = workDomainIndex()
+
 export default function Page() {
+  // Computed per render; with the hourly GitHub revalidation, years stay current without a rebuild.
+  const now = new Date()
+  const stats = getStats(now)
+  const timeline = getTimeline(now)
+
   return (
     <div className="portfolio" id="home">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -41,33 +61,40 @@ export default function Page() {
       </header>
 
       <main id="main-content">
-        <section className="hero shell" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">{siteConfig.role}</p>
-            <h1 id="hero-title">{siteConfig.name}</h1>
-            <p className="hero-lead">I run Kubernetes platforms and turn manual operations into self-service workflows.</p>
-            <div className="hero-actions">
-              <a className="action primary-action" href={siteConfig.resume} download><Download size={17} aria-hidden="true" /> Download résumé</a>
-              <a className="action secondary-action" href="#contact">Get in touch</a>
+        <WorkFocusProvider initial={showcase[0].slug}>
+          <section className="hero shell" aria-labelledby="hero-title">
+            <div className="hero-copy">
+              <p className="eyebrow">{siteConfig.name} · {siteConfig.role}</p>
+              <h1 id="hero-title">{siteConfig.headline}</h1>
+              <SpecialtyTicker items={specialties} />
+              <div className="hero-actions">
+                <a className="action primary-action" href={`mailto:${siteConfig.email}`}><Mail size={17} aria-hidden="true" /> Email me</a>
+                <a className="action secondary-action" href={siteConfig.resume} download><Download size={17} aria-hidden="true" /> Résumé</a>
+                <a className="action secondary-action" href={siteConfig.github}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a className="action secondary-action" href={siteConfig.linkedin}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
+              </div>
+              <StatStrip stats={stats} />
+              <p className="location"><MapPin size={16} aria-hidden="true" /> {siteConfig.location}</p>
             </div>
-            <p className="location"><MapPin size={16} aria-hidden="true" /> {siteConfig.location}</p>
-          </div>
-          <section className="selected-work" id="case-studies" aria-labelledby="selected-work-title">
-            <h2 id="selected-work-title">Selected work</h2>
-            <div className="work-list">
-              {work.slice(0, 3).map(({ stack, title, outcome: evidence }) => (
-                <article className="surface work-item" key={title}>
-                  <div className="card-icon brand-icon"><TechnologyMark name={stack[0]} /></div>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{evidence}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <a className="work-link" href="#automations">See the database automation case study</a>
+            <section className="selected-work" id="work" aria-labelledby="selected-work-title">
+              <h2 id="selected-work-title">Selected work <span>{work.length} case studies and projects</span></h2>
+              <WorkShowcase items={showcase} />
+            </section>
           </section>
-        </section>
+
+          <section className="section shell first-scroll" id="capabilities" aria-labelledby="capabilities-title">
+            <div className="capabilities">
+              <h2 id="capabilities-title">Capability map</h2>
+              <p className="section-lead">Seven domains, and the work that used each one. Select a row or a numbered column.</p>
+              <CapabilityMap domains={domains} work={mapWork} relations={relations} />
+            </div>
+            <div className="first-scroll-side">
+              <CareerTimeline segments={timeline} company={experience[0].company} title={experience[0].title} />
+              {/* Resolved at build and hourly revalidation, never per request, so no Suspense boundary or layout shift. */}
+              <GitHubActivity profileUrl={siteConfig.github} />
+            </div>
+          </section>
+        </WorkFocusProvider>
 
         <section className="section shell" id="automations">
           <h2>Automation case study</h2>
