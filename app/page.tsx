@@ -11,6 +11,7 @@ import { CareerTimeline, SpecialtyTicker, StatStrip } from '@/components/first-f
 import { GitHubActivity } from '@/components/first-fold/github-activity'
 import { WorkFocusProvider } from '@/components/first-fold/work-focus'
 import { WorkShowcase } from '@/components/first-fold/work-showcase'
+import { ObservabilityPreviewVisual } from '@/components/first-fold/observability-preview-visual'
 
 const navigation = [
   ['work', 'Work'],
@@ -106,22 +107,7 @@ export default function Page() {
               <p>Follow metrics, logs and traces through the multi-cluster AKS observability stack, then replay an alert from a fired rule to Teams.</p>
               <span className="observability-preview-cta">Explore observability <ArrowUpRight size={17} aria-hidden="true" /></span>
             </div>
-            <div className="observability-preview-visual" aria-hidden="true">
-              <span className="observability-preview-core" />
-              <svg viewBox="0 0 186 114" className="observability-preview-lines" focusable="false">
-                {[
-                  { label: 'Metrics', color: '#98e9ff', y: 21, path: 'M0 57h26l24-36h43' },
-                  { label: 'Logs', color: '#ffd381', y: 57, path: 'M0 57h93' },
-                  { label: 'Traces', color: '#d5b9ff', y: 93, path: 'M0 57h26l24 36h43' },
-                ].map(({ label, color, y, path }) => (
-                  <g key={label} fill={color}>
-                    <path d={path} fill="none" stroke={color} strokeOpacity=".65" />
-                    <circle cx="93" cy={y} r="2.5" />
-                    <text x="107" y={y + 5}>{label}</text>
-                  </g>
-                ))}
-              </svg>
-            </div>
+            <ObservabilityPreviewVisual />
           </Link>
         </section>
 
