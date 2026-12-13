@@ -11,7 +11,7 @@ import { CareerTimeline, SpecialtyTicker, StatStrip } from '@/components/first-f
 import { GitHubActivity } from '@/components/first-fold/github-activity'
 import { WorkFocusProvider } from '@/components/first-fold/work-focus'
 import { WorkShowcase } from '@/components/first-fold/work-showcase'
-import { ObservabilityPreviewVisual } from '@/components/first-fold/observability-preview-visual'
+import { AlertPreview, ObservabilityPreviewVisual } from '@/components/first-fold/observability-preview-visual'
 
 const navigation = [
   ['work', 'Work'],
@@ -101,13 +101,14 @@ export default function Page() {
         </WorkFocusProvider>
 
         <section className="shell" id="observability" aria-labelledby="observability-preview">
-          <Link href="/observability" className="observability-preview">
+          <Link href="/observability" className="observability-preview" aria-labelledby="observability-preview observability-preview-link">
             <div className="observability-preview-copy">
               <h2 id="observability-preview">Kubernetes <span>observability</span></h2>
               <p>Follow metrics, logs and traces through the multi-cluster AKS observability stack, then replay an alert from a fired rule to Teams.</p>
-              <span className="observability-preview-cta">Explore observability <ArrowUpRight size={17} aria-hidden="true" /></span>
+              <span id="observability-preview-link" className="observability-preview-cta">Explore observability <ArrowUpRight size={17} aria-hidden="true" /></span>
             </div>
             <ObservabilityPreviewVisual />
+            <AlertPreview />
           </Link>
         </section>
 
